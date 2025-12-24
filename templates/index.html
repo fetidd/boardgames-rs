@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Your Board Game Collection</h1>
+    <p class="subtitle">Manage, search, and discover your favorite board games</p>
+
+    <div class="quick-actions">
+        <a href="/browse" class="btn btn-primary">Browse Collection</a>
+        <a href="/add" class="btn btn-secondary">Add New Game</a>
+        <a href="/suggester" class="btn btn-accent">Get Suggestions</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>Organize Your Collection</h3>
+        <p>Keep track of all your board games with detailed information including player count, duration, complexity, and ratings.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Powerful Search</h3>
+        <p>Search by name, genre, theme, game type, and complexity to quickly find the perfect game.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Smart Suggestions</h3>
+        <p>Get intelligent game recommendations based on player count, duration, complexity preferences, and more.</p>
+    </div>
+</div>
+{% endblock %}

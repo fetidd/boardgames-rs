@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Search Games</h1>
+</div>
+
+<form action="/search" method="get" class="search-form">
+    <div class="form-group">
+        <label for="q">Search by Name or Description</label>
+        <input type="text" id="q" name="q" value="{{ query.q | default(value="") }}" placeholder="Enter game name or keywords...">
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" name="genre" value="{{ query.genre | default(value="") }}" placeholder="e.g., Strategy">
+        </div>
+
+        <div class="form-group">
+            <label for="theme">Theme</label>
+            <input type="text" id="theme" name="theme" value="{{ query.theme | default(value="") }}" placeholder="e.g., Fantasy">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="game_type">Game Type</label>
+            <input type="text" id="game_type" name="game_type" value="{{ query.game_type | default(value="") }}" placeholder="e.g., Deckbuilding">
+        </div>
+
+        <div class="form-group">
+            <label for="min_complexity">Min Complexity</label>
+            <input type="number" id="min_complexity" name="min_complexity" step="0.1" min="0" max="5" value="{{ query.min_complexity | default(value="") }}">
+        </div>
+
+        <div class="form-group">
+            <label for="max_complexity">Max Complexity</label>
+            <input type="number" id="max_complexity" name="max_complexity" step="0.1" min="0" max="5" value="{{ query.max_complexity | default(value="") }}">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="/search" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
+
+{% if games %}
+<div class="search-results">
+    <h2>Found {{ games | length }} game(s)</h2>
+
+    <div class="games-grid">
+        {% for game in games %}
+        <div class="game-card">
+            <div class="game-header">
+                <h3>{{ game.name }}</h3>
+                <div class="game-rating">
+                    {% if game.user_rating %}
+                        <span class="stars">★ {{ game.user_rating }}/5</span>
+                    {% elif game.scraped_rating %}
+                        <span class="stars">★ {{ game.scraped_rating }}/5</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="game-details">
+                {% if game.description %}
+                <p class="game-description">{{ game.description }}</p>
+                {% endif %}
+
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="label">Players:</span>
+                        <span>{{ game.min_players }}-{{ game.max_players }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Duration:</span>
+                        <span>{{ game.average_duration }} min</span>
+                    </div>
+                    {% if game.complexity %}
+                    <div class="info-item">
+                        <span class="label">Complexity:</span>
+                        <span>{{ game.complexity }}/5</span>
+                    </div>
+                    {% endif %}
+                    {% if game.genre %}
+                    <div class="info-item">
+                        <span class="label">Genre:</span>
+                        <span>{{ game.genre }}</span>
+                    </div>
+                    {% endif %}
+                    {% if game.theme %}
+                    <div class="info-item">
+                        <span class="label">Theme:</span>
+                        <span>{{ game.theme }}</span>
+                    </div>
+                    {% endif %}
+                    {% if game.game_type %}
+                    <div class="info-item">
+                        <span class="label">Type:</span>
+                        <span>{{ game.game_type }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <a href="/edit/{{ game.id }}" class="btn btn-small btn-secondary">Edit</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

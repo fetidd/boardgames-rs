@@ -1,0 +1,14 @@
+2025-12-23 23:54:56.700 GMT [4959] LOG:  starting PostgreSQL 17.0 on aarch64-unknown-linux-android, compiled by Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2), 64-bit
+2025-12-23 23:54:56.702 GMT [4959] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2025-12-23 23:54:56.704 GMT [4959] LOG:  listening on Unix socket "/data/data/com.termux/files/usr/tmp/.s.PGSQL.5432"
+2025-12-23 23:54:56.708 GMT [4967] LOG:  database system was shut down at 2025-12-23 23:54:45 GMT
+2025-12-23 23:54:56.713 GMT [4959] LOG:  database system is ready to accept connections
+2025-12-23 23:59:45.969 GMT [18140] FATAL:  role "postgres" does not exist
+2025-12-23 23:59:56.805 GMT [4965] LOG:  checkpoint starting: time
+2025-12-24 00:01:02.092 GMT [4959] LOG:  received smart shutdown request
+2025-12-24 00:01:02.111 GMT [4959] LOG:  background worker "logical replication launcher" (PID 4972) exited with exit code 1
+2025-12-24 00:01:02.233 GMT [4965] LOG:  checkpoint complete: wrote 969 buffers (5.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=65.313 s, sync=0.073 s, total=65.429 s; sync files=310, longest=0.004 s, average=0.001 s; distance=4536 kB, estimate=4536 kB; lsn=0/195F540, redo lsn=0/195F4B0
+2025-12-24 00:01:02.234 GMT [4965] LOG:  shutting down
+2025-12-24 00:01:02.234 GMT [4965] LOG:  checkpoint starting: shutdown immediate
+2025-12-24 00:01:02.245 GMT [4965] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.011 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=4082 kB; lsn=0/195F5B8, redo lsn=0/195F5B8
+2025-12-24 00:01:02.257 GMT [4959] LOG:  database system is shut down

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Browse Games</h1>
+    <a href="/add" class="btn btn-primary">Add New Game</a>
+</div>
+
+{% if games %}
+<div class="games-grid">
+    {% for game in games %}
+    <div class="game-card">
+        <div class="game-header">
+            <h3>{{ game.name }}</h3>
+            <div class="game-rating">
+                {% if game.user_rating %}
+                    <span class="stars">★ {{ game.user_rating }}/5</span>
+                {% elif game.scraped_rating %}
+                    <span class="stars">★ {{ game.scraped_rating }}/5</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="game-details">
+            {% if game.description %}
+            <p class="game-description">{{ game.description }}</p>
+            {% endif %}
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Players:</span>
+                    <span>{{ game.min_players }}-{{ game.max_players }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Duration:</span>
+                    <span>{{ game.average_duration }} min</span>
+                </div>
+                {% if game.complexity %}
+                <div class="info-item">
+                    <span class="label">Complexity:</span>
+                    <span>{{ game.complexity }}/5</span>
+                </div>
+                {% endif %}
+                {% if game.genre %}
+                <div class="info-item">
+                    <span class="label">Genre:</span>
+                    <span>{{ game.genre }}</span>
+                </div>
+                {% endif %}
+                {% if game.theme %}
+                <div class="info-item">
+                    <span class="label">Theme:</span>
+                    <span>{{ game.theme }}</span>
+                </div>
+                {% endif %}
+                {% if game.game_type %}
+                <div class="info-item">
+                    <span class="label">Type:</span>
+                    <span>{{ game.game_type }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="game-actions">
+            <a href="/edit/{{ game.id }}" class="btn btn-small btn-secondary">Edit</a>
+            <form action="/delete/{{ game.id }}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this game?');">
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No games in your collection yet.</p>
+    <a href="/add" class="btn btn-primary">Add Your First Game</a>
+</div>
+{% endif %}
+{% endblock %}

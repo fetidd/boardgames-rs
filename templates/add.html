@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Add New Game</h1>
+</div>
+
+<form action="/add" method="post" class="game-form">
+    <div class="form-group">
+        <label for="name">Game Name *</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4"></textarea>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="min_players">Min Players *</label>
+            <input type="number" id="min_players" name="min_players" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="max_players">Max Players *</label>
+            <input type="number" id="max_players" name="max_players" min="1" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="average_duration">Average Duration (minutes) *</label>
+        <input type="number" id="average_duration" name="average_duration" min="1" required>
+    </div>
+
+    <div class="form-group">
+        <label for="complexity">Complexity (0-5)</label>
+        <input type="number" id="complexity" name="complexity" step="0.1" min="0" max="5">
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="scraped_rating">Scraped Rating (0-5)</label>
+            <input type="number" id="scraped_rating" name="scraped_rating" step="0.1" min="0" max="5">
+        </div>
+
+        <div class="form-group">
+            <label for="user_rating">User Rating (0-5)</label>
+            <input type="number" id="user_rating" name="user_rating" step="0.1" min="0" max="5">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="genre">Genre</label>
+        <input type="text" id="genre" name="genre" placeholder="e.g., Strategy, Party, Family">
+    </div>
+
+    <div class="form-group">
+        <label for="theme">Theme</label>
+        <input type="text" id="theme" name="theme" placeholder="e.g., Fantasy, Sci-Fi, Medieval">
+    </div>
+
+    <div class="form-group">
+        <label for="game_type">Game Type</label>
+        <input type="text" id="game_type" name="game_type" placeholder="e.g., Deckbuilding, Engine Building, Dueling">
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Add Game</button>
+        <a href="/browse" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

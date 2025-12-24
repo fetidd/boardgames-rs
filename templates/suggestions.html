@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Game Suggestions</h1>
+    <a href="/suggester" class="btn btn-secondary">New Search</a>
+</div>
+
+<div class="search-criteria">
+    <h3>Your Criteria:</h3>
+    <ul>
+        <li><strong>Players:</strong> {{ params.player_count }}</li>
+        {% if params.min_duration %}
+        <li><strong>Min Duration:</strong> {{ params.min_duration }} minutes</li>
+        {% endif %}
+        {% if params.max_duration %}
+        <li><strong>Max Duration:</strong> {{ params.max_duration }} minutes</li>
+        {% endif %}
+        {% if params.preferred_complexity %}
+        <li><strong>Preferred Complexity:</strong> {{ params.preferred_complexity }}/5</li>
+        {% endif %}
+        {% if params.theme %}
+        <li><strong>Theme:</strong> {{ params.theme }}</li>
+        {% endif %}
+        {% if params.genre %}
+        <li><strong>Genre:</strong> {{ params.genre }}</li>
+        {% endif %}
+        {% if params.game_type %}
+        <li><strong>Game Type:</strong> {{ params.game_type }}</li>
+        {% endif %}
+    </ul>
+</div>
+
+{% if games %}
+<div class="suggestions-results">
+    <h2>We found {{ games | length }} matching game(s)</h2>
+
+    <div class="games-grid">
+        {% for game in games %}
+        <div class="game-card suggestion-card">
+            <div class="game-header">
+                <h3>{{ game.name }}</h3>
+                <div class="game-rating">
+                    {% if game.user_rating %}
+                        <span class="stars">★ {{ game.user_rating }}/5</span>
+                    {% elif game.scraped_rating %}
+                        <span class="stars">★ {{ game.scraped_rating }}/5</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="game-details">
+                {% if game.description %}
+                <p class="game-description">{{ game.description }}</p>
+                {% endif %}
+
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="label">Players:</span>
+                        <span>{{ game.min_players }}-{{ game.max_players }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Duration:</span>
+                        <span>{{ game.average_duration }} min</span>
+                    </div>
+                    {% if game.complexity %}
+                    <div class="info-item">
+                        <span class="label">Complexity:</span>
+                        <span>{{ game.complexity }}/5</span>
+                    </div>
+                    {% endif %}
+                    {% if game.genre %}
+                    <div class="info-item">
+                        <span class="label">Genre:</span>
+                        <span>{{ game.genre }}</span>
+                    </div>
+                    {% endif %}
+                    {% if game.theme %}
+                    <div class="info-item">
+                        <span class="label">Theme:</span>
+                        <span>{{ game.theme }}</span>
+                    </div>
+                    {% endif %}
+                    {% if game.game_type %}
+                    <div class="info-item">
+                        <span class="label">Type:</span>
+                        <span>{{ game.game_type }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <a href="/edit/{{ game.id }}" class="btn btn-small btn-secondary">View/Edit</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No games match your criteria. Try adjusting your preferences.</p>
+    <a href="/suggester" class="btn btn-primary">Try Again</a>
+</div>
+{% endif %}
+{% endblock %}
